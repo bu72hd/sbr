@@ -1,0 +1,78 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+geodata-mode: true
+geo-auto-update: true
+
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+
+proxies:
+  - name: WARP-1
+    type: wireguard
+    server: 162.159.192.214
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8ca9:c926:9e2d:da9:8abe
+    private-key: KG1eUVcp0xiTFKHm7g60jI6WPNaw1kXngz/VBadjl2k=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    reserved: [105, 197, 17]
+  - name: WARP-2
+    type: wireguard
+    server: 162.159.192.184
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8ca9:c926:9e2d:da9:8abe
+    private-key: KG1eUVcp0xiTFKHm7g60jI6WPNaw1kXngz/VBadjl2k=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    reserved: [105, 197, 17]
+  - name: WARP-3
+    type: wireguard
+    server: 162.159.192.227
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8ca9:c926:9e2d:da9:8abe
+    private-key: KG1eUVcp0xiTFKHm7g60jI6WPNaw1kXngz/VBadjl2k=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    reserved: [105, 197, 17]
+
+proxy-groups:
+  - name: WARP优选
+    type: fallback
+    proxies:
+      - WARP-1
+      - WARP-2
+      - WARP-3
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    lazy: true
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,WARP优选
